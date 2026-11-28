@@ -31,7 +31,7 @@ export default function Landing() {
           localStorage.setItem("coffee_coords", JSON.stringify(coords));
           navigate("/dashboard");
         },
-        (error) => {
+        () => {
           setLoading(false);
           // Default Surabaya
           const defaultCoords = { lat: -7.250445, lng: 112.768845 };
@@ -79,23 +79,28 @@ export default function Landing() {
           className="space-y-6 bg-surface p-8 rounded-[2rem] border border-gray-100 shadow-2xl"
         >
           <div>
-            <label className="block text-xs font-bold text-textMuted uppercase tracking-wider mb-2">
-              How should we call you?
+            <label htmlFor="username-input" className="block text-xs font-bold text-textMuted uppercase tracking-wider mb-2">
+              Nama Panggilan Anda
             </label>
             <input
+              id="username-input"
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter your name"
-              className="w-full bg-background border border-gray-200 rounded-2xl px-4 py-4 text-textMain placeholder:text-textMuted/50 focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all font-medium"
+              placeholder="Masukkan nama Anda (misal: Fahmi)"
+              aria-describedby={errorMsg ? "username-error" : undefined}
+              aria-invalid={Boolean(errorMsg)}
+              className="w-full bg-background border border-border-default rounded-2xl px-4 py-4 text-textMain placeholder:text-textMuted/70 focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all font-medium min-h-touch"
             />
           </div>
 
           {errorMsg && (
             <motion.p
+              id="username-error"
+              role="alert"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-red-500 text-sm text-center font-medium"
+              className="text-error text-sm text-center font-bold"
             >
               {errorMsg}
             </motion.p>
@@ -104,7 +109,7 @@ export default function Landing() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl px-4 py-4 flex items-center justify-center gap-2 transition-all disabled:opacity-70 shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-0.5"
+            className="w-full bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl px-4 py-4 flex items-center justify-center gap-2 transition-all disabled:opacity-70 shadow-lg shadow-primary/20 hover:-translate-y-0.5 min-h-touch"
           >
             {loading ? (
               <>
