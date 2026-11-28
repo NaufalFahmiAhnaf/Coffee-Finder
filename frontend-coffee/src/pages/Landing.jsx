@@ -67,7 +67,7 @@ export default function Landing() {
             <MapPin className="text-primary w-10 h-10" />
           </motion.div>
           <h1 className="text-4xl font-bold text-textMain mb-3 tracking-tight">
-            Coffee<span className="text-primary">Track</span>
+            Coffee<span className="text-primary">Finder</span>
           </h1>
           <p className="text-textMuted text-sm font-medium">
             Discover premium coffee experiences around you

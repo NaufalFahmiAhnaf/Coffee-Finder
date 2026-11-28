@@ -529,13 +529,13 @@ export default function Dashboard() {
       {/* HEADER NAVIGASI GLOBAL (WCAG Accessible) */}
       <header className="bg-surface border-b border-border-default sticky top-0 z-40 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-4">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
             {/* Logo Identitas */}
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="bg-primary-light p-2.5 rounded-2xl border border-primary-border">
-                <Coffee className="text-primary w-7 h-7" aria-hidden="true" />
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+              <div className="bg-primary-light p-2 sm:p-2.5 rounded-xl sm:rounded-2xl border border-primary-border shrink-0">
+                <Coffee className="text-primary w-5 h-5 sm:w-7 sm:h-7" aria-hidden="true" />
               </div>
-              <span className="text-2xl font-black text-textMain tracking-tight">
+              <span className="text-lg sm:text-2xl font-black text-textMain tracking-tight truncate">
                 Coffee<span className="text-primary">Finder</span>
               </span>
             </div>
@@ -566,7 +566,7 @@ export default function Dashboard() {
             </div>
 
             {/* User Profile & Actions */}
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               <div className="hidden lg:block text-right">
                 <p className="text-xs font-black text-textMain leading-tight">
                   {username}
@@ -577,7 +577,7 @@ export default function Dashboard() {
               </div>
 
               <div
-                className="w-10 h-10 rounded-2xl bg-primary text-white flex items-center justify-center font-black text-sm shadow-sm"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-primary text-white flex items-center justify-center font-black text-sm shadow-sm"
                 aria-label={`Profil ${username}`}
               >
                 {username ? username.charAt(0).toUpperCase() : "U"}
@@ -585,7 +585,7 @@ export default function Dashboard() {
 
               <button
                 onClick={() => setShowAddCafe(true)}
-                className="inline-flex items-center gap-2 rounded-2xl bg-primary-light hover:bg-primary text-primary hover:text-white px-4 py-2.5 text-xs font-bold transition-all border border-primary-border min-h-touch"
+                className="inline-flex items-center gap-2 rounded-xl sm:rounded-2xl bg-primary-light hover:bg-primary text-primary hover:text-white px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-bold transition-all border border-primary-border min-h-touch"
                 aria-label="Tambah kedai kopi baru"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
